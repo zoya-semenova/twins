@@ -1,0 +1,24 @@
+---
+- name: Copy project
+  synchronize:
+    src: "{{ project_directory }}"
+    dest: "/docker/www/"
+
+- name: Config project
+  template:
+    src: template/config.j2
+    dest: "/docker/www/config.php"
+
+- name: Config env from API
+  template:
+    src: template/env.j2
+    dest: "/docker/www/api/.env"
+
+- name: Config env from API
+  file:
+    path: /docker/www/
+    owner: www-data
+    group: www-data
+    recurse: yes
+    state: directory
+

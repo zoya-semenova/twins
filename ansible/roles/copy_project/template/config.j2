@@ -1,0 +1,38 @@
+<?php
+$db_interface = 'safemysql';
+$db_host = 'mysql';
+$db_port = 3306;
+$db_database = '{{ mysql_table_name }}';
+$db_username = 'root';
+$db_password = '{{ mysql_password }}';
+
+$SITE_URL = 'https://{{ domain_name | default(localhost) }}';
+$SITE_TITLE = '{{ domain_meta_title | default('') }}';
+$SITE_KEYWORDS = '';
+$SITE_DESCRIPTION = '{{ domain_meta_description | default('') }}';
+$TITLE_TEMPLATE = '%SECTION_TITLE% — %SITE_TITLE%';
+$SITE_EMAIL = 'koreysha@phoenix-cg.ru';
+$TIME_ZONE = 'Asia/Yekaterinburg';
+
+/**
+* Переменные сервисов
+* MACRO, SMS
+*/
+{% for pram in serves_data %}
+${{ pram.variable }}='{{ pram.value }}';
+{% endfor %}
+
+define('ADMIN_PATH', 'admin');
+$LANG = array(
+    'ru' => array('title' => 'Русский', 'default' => true),
+    'en' => array('title' => 'English', 'default' => false)
+);
+define('LANG', serialize($LANG));
+define('DIRECTORY_ROOT', dirname(__FILE__));
+
+define('DEVELOPER_MODE', false);
+define('RESOURCE_CACHE', true);
+/**
+ * Данный параметр дожен отключаться при переносе на боевой сервер.
+ * */
+define('FULL_PATH_MODE', true);

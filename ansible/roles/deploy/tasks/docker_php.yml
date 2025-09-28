@@ -1,0 +1,43 @@
+---
+- name: Docker php
+  tags: docker_php
+  block:
+    - name: Create directory
+      file:
+        path: "{{ docker_config }}php"
+        state: directory
+
+    - name: Copy config
+      copy:
+        src: "{{ item.src }}"
+        dest: "{{ docker_config }}php/"
+        mode: "{{ item.mode }}"
+      loop:
+        - { src: "php/php.ini", mode: '0644' }
+        - { src: "php/{{ php_version }}/Dockerfile", mode: '0776' }
+        - { src: "php/chromium-launcher.sh", mode: '0776' }
+
+    - name: Build php image
+      docker_image:
+        name: php-fpm
+        build:
+          pull: yes
+          path: "{{ docker_config }}php/"
+        state: present
+        source: build
+
+    - name: Install php
+      docker_container:
+        name: php
+        image: php-fpm
+        restart_policy: always
+        restart: yes
+        exposed_ports:
+         - "9000"
+        volumes:
+          - "{{ docker_www }}:/var/www/html"
+          - "{{ docker_config }}php/php.ini:/usr/local/etc/php/php.ini"
+        links:
+          - mysql
+          - mail
+          - redis

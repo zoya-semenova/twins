@@ -1,0 +1,1 @@
+{"instruct_top":"<p><img src=\"\/data\/content\/Image\/300_300.jpg\" alt=\"\" width=\"300\" height=\"300\" \/><\/p>\r\n<p>\u044b<\/p>","instruct_bottom":"<p>\u044b\u0432<\/p>","module_path":"load=_articles&action=list","instruct":"ok"}

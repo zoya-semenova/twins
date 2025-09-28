@@ -1,0 +1,31 @@
+:root {
+  --c-white: #FFFFFF;
+  --c-black: #000;
+  --c-dark-blue: #0F2A37;
+  --c-main-blue: #123140;
+  --c-main-orange: #F49A11;
+  --c-orange-light: #FAD171;
+  --c-yellow: #FFD02C;
+  --c-blue-95: #1E3B4A;
+  --c-blue-60: #71838C;
+  --c-blue-20: #D0D6D9;
+  --c-bg-blue: #DDEAF0;
+  --c-red: #EA1313;
+  --f-main: 'Montserrat', sans-serif;
+  --f-main-family: 'Montserrat';
+  --w-regular: 400;
+  --w-medium: 500;
+  --w-semibold: 600;
+  --w-bold: 700;
+  --z-content-under: -1;
+  --z-content-1: 1;
+  --z-content-2: 2;
+  --z-content-3: 3;
+  --z-content-4: 4;
+  --z-header-1: 101;
+  --z-header-2: 102;
+  --z-header-3: 103;
+  --z-modal-1: 201;
+  --z-modal-2: 202;
+  --z-modal-3: 203;
+}

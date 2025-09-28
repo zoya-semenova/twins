@@ -1,0 +1,16 @@
+#!/bin/bash
+
+rm -rf {{ docker_ssl }}/live/{{ domain_name }}
+
+docker run --rm --name one-certbot \
+        -v "{{ docker_ssl }}:/etc/letsencrypt" \
+        -v "{{ docker_www }}:/var/www/html" \
+        -v "{{ docker_log }}ssl:/var/log" \
+        certbot/certbot certonly --webroot --agree-tos --renew-by-default  \
+            --preferred-challenges http-01 \
+            --server https://acme-v02.api.letsencrypt.org/directory --text \
+            --email info@phoenix-cg.ru -w /var/www/html \
+            -d {{ domain_name }} -d www.{{ domain_name }}
+
+
+eval "docker restart nginx"

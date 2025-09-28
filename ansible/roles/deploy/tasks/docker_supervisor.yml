@@ -1,0 +1,42 @@
+---
+- name: Docker supervisor
+  tags: docker_supervisor
+  block:
+    - name: Create directory
+      file:
+        path: "{{ docker_log }}supervisor"
+        state: directory
+
+    - name: Copy config
+      copy:
+        src: "{{ item.src }}"
+        dest: "{{ item.dest }}"
+        mode: "{{ item.mode }}"
+      loop:
+        - { src: "supervisor/supervisor.conf", dest: "{{ docker_config }}supervisor/", mode: '0644' }
+        - { src: "supervisor/Dockerfile", dest: "{{ docker_config }}supervisor/", mode: '0766' }
+
+
+    - name: Build image
+      docker_image:
+        name: supervisor-image
+        build:
+          pull: yes
+          path: "{{ docker_config }}supervisor/"
+        state: present
+        source: build
+
+    - name: Install php
+      docker_container:
+        name: supervisor
+        image: supervisor-image
+        restart_policy: always
+        restart: yes
+        volumes:
+          - "{{ docker_www }}:/var/www/html"
+          - "{{ docker_config }}supervisor/supervisor.conf:/etc/supervisor/supervisord.conf"
+          - "{{ docker_config }}cron/crontab:/var/spool/cron/crontabs/crontab"
+          - "{{ docker_log }}supervisor:/var/log/supervisor"
+          - "{{ docker_log }}cron:/var/log/cron"
+        links:
+          - mysql

@@ -1,0 +1,13 @@
+---
+- name: Docker mail
+  tags: docker_mail
+  block:
+    - name: Install mail
+      docker_container:
+        name: mail
+        image: bytemark/smtp
+        restart_policy: always
+        restart: yes
+        env:
+
+

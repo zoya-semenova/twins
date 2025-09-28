@@ -1,0 +1,43 @@
+---
+- name: 'Docker env'
+  include_tasks: docker_environment.yml
+
+- name: 'Docker openssl'
+  include_tasks: docker_openssl.yml
+  when: angel_ssl_id is undefined
+
+- name: 'Docker ssl'
+  include_tasks: docker_ssl.yml
+  when:  angel_ssl_id is defined
+
+- name: 'Docker mysql'
+  include_tasks: docker_mysql.yml
+
+- name: 'Docker redis'
+  include_tasks: docker_redis.yml
+
+- name: 'Docker mail'
+  include_tasks: docker_mail.yml
+
+- name: 'Docker php'
+  include_tasks: docker_php.yml
+
+- name: 'Docker supervisor'
+  include_tasks: docker_supervisor.yml
+
+- name: 'Docker apache'
+  include_tasks: docker_apache.yml
+
+- name: 'Docker nginx'
+  include_tasks: docker_nginx.yml
+
+- name: 'Docker phpMyAdmin'
+  include_tasks: docker_phpmyadmin.yml
+
+- name: 'Docker cron'
+  include_tasks: docker_cron.yml
+
+- name: 'Docker ssl-cert'
+  include_tasks: docker_ssl_certbot.yml
+  when: angel_ssl_id is undefined
+

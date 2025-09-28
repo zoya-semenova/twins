@@ -1,0 +1,17 @@
+.link,
+.user-text a {
+  color: currentColor;
+  transition: all .3s ease-out;
+  text-decoration: none;
+  cursor: pointer;
+  &.__with-icon {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+  }
+}
+
+.user-text a,
+.link.__under {
+  text-decoration: underline;
+}

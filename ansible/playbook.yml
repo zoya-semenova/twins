@@ -1,0 +1,9 @@
+---
+- name: Start roles
+  hosts: prod
+  become: yes
+
+  roles:
+    - { role: deploy, tags: deploy }
+    - { role: copy_project, tags: copy_project }
+    - { role: clear_docker, tags: clear_docker }

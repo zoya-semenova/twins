@@ -1,0 +1,42 @@
+.skeleton {
+  display: block;
+  background: 0 0/300% 300% linear-gradient(-61deg, var(--c-blue-95) 40%, var(--c-blue-60) 50%, var(--c-blue-95) 60%);
+  animation: gradient-slide 2.5s ease infinite;
+  &.__accent {
+    background: 0 0/300% 300% linear-gradient(-61deg, var(--c-main-orange) 40%, var(--c-bg-blue) 50%, var(--c-main-orange) 60%);
+  }
+  &.__contrast {
+    background: 0 0/300% 300% linear-gradient(-61deg, var(--c-blue-60) 40%, var(--c-blue-20) 50%, var(--c-blue-60) 60%);
+  }
+  &.__invert {
+    background: 0 0/300% 300% linear-gradient(-61deg, var(--c-bg-blue) 40%, var(--c-white) 50%, var(--c-bg-blue) 60%);
+  }
+  &.__no-anim {
+    animation: none;
+  }
+}
+
+@keyframes gradient-slide {
+  0% {
+    background-position: 110% 50%;
+  }
+
+  to {
+    background-position: -20% 50%;
+  }
+}
+
+.framed {
+  position: relative;
+  &:before {
+    content: '';
+    position: absolute;
+    display: block;
+    left: 8px;
+    top: 8px;
+    right: 8px;
+    bottom: 8px;
+    border: 1px solid currentColor;
+    pointer-events: none;
+  }
+}

@@ -1,0 +1,16 @@
+---
+- name: Install phpmyadmin
+  docker_container:
+    name: phpmyadmin
+    image: phpmyadmin/phpmyadmin
+    restart_policy: always
+    restart: yes
+    volumes:
+      - /sessions
+    links:
+      - mysql
+    env:
+      PMA_HOST: mysql
+      PMA_PASSWORD: test
+    ports:
+      - '8080:80'

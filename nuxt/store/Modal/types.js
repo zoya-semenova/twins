@@ -1,0 +1,6 @@
+export const PREMISE_CARD = 'PREMISE_CARD'
+export const MEDIA_MODAL = 'MEDIA_MODAL'
+export const ALBUM = 'ALBUM'
+export const CALLBACK = 'CALLBACK'
+export const SUCCESS = 'SUCCESS'
+export const PREMISE_VIEWS = 'PREMISE_VIEWS'

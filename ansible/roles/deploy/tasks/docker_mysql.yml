@@ -1,0 +1,31 @@
+---
+- name: Docker mysql
+  tags: docker_mysql
+  block:
+    - name: Create directory
+      file:
+        path: "{{ item }}mysql"
+        state: directory
+      loop:
+        - "{{ docker_data }}"
+        - "{{ docker_config }}"
+        - "{{ docker_log }}"
+
+    - name: Copy config
+      copy:
+        src: mysql/my.cnf
+        dest: "{{ docker_config }}mysql/"
+
+    - name: Install mysql
+      docker_container:
+        name: mysql
+        image: mariadb:10.5
+        restart_policy: always
+        restart: yes
+        volumes:
+          - "{{ docker_config }}mysql/my.cnf:/etc/mysql/my.cnf"
+          - "{{ docker_data }}mysql:/var/lib/mysql"
+          - "{{ docker_log }}mysql:/var/log/mysql/"
+        env:
+          MYSQL_ROOT_PASSWORD: "{{ mysql_password }}"
+          MYSQL_DATABASE: "{{ mysql_table_name }}"

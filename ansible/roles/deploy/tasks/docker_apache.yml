@@ -1,0 +1,30 @@
+---
+- name: Docker apache
+  tags: docker_apache
+  block:
+  - name: Create directory
+    file:
+      path: "{{ item }}apache"
+      state: directory
+    loop:
+      - "{{ docker_config }}"
+      - "{{ docker_log }}"
+
+  - name: Copy config
+    copy:
+      src: apache/httpd.conf
+      dest: "{{ docker_config }}apache/"
+
+  - name: Install apache
+    docker_container:
+      name: apache
+      image: httpd:2.4
+      restart_policy: always
+      restart: yes
+      volumes:
+        - "{{ docker_www }}:/var/www/html"
+        - "{{ docker_config }}apache/httpd.conf:/usr/local/apache2/conf/httpd.conf"
+        - "{{ docker_log }}apache:/var/log/apache2"
+      links:
+        - php
+        - mysql

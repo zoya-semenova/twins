@@ -1,0 +1,13 @@
+<?php
+class ### extends pcgMigrate {
+
+    public function up(){
+        //Put your db query here
+        //$this->db->query("");
+    }
+    
+    
+    public function down(){
+        //This code cancel migration
+    }  
+}

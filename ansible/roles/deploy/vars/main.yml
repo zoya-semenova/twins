@@ -1,0 +1,7 @@
+---
+# vars file for users_role
+docker_log: "/docker/logs/"
+docker_config: "/docker/config/"
+docker_data: "/docker/data/"
+docker_www: "/docker/www/"
+docker_ssl: "/docker/ssl/"

@@ -1,0 +1,242 @@
+/* отключаем невидимый символ переноса строки L SEP  U+2028 */
+/* Этот шрифт подключить в vars.css после каждого шрифта. */
+/* Убедиться, что есть файлы Space.woff2 и Space.woff в папке ../fonts */
+/* Эта настройка для боевого сервера. На тестовом мы отключаем в целях проверки правильности заполнения */
+@font-face {
+  font-family: "Space";
+  font-display: swap;
+  src: url("../fonts/Space.woff2");
+  src: url("../fonts/Space.woff");
+}
+@font-face {
+  font-family: var(--f-main-family);
+  font-display: swap;
+  font-weight: var(--w-regular) var(--w-bold);
+  src:
+    url("../fonts/Montserrat-variable.woff2");
+}
+
+body,
+html {
+  font-size: 10px;
+  color: var(--c-white);
+  background: var(--c-main-blue);
+}
+
+html,
+body,
+button,
+input,
+textarea {
+  font-family: var(--f-main);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+p {
+  margin: 0;
+  font-family: var(--f-main);
+}
+
+h1,
+.h1 {
+  font-weight: var(--w-bold);
+  font-size: 2.4rem;
+  line-height: 1.2em;
+  margin-bottom: 2.4rem;
+  @media (--min-tablet) {
+    font-size: 3rem;
+    margin-bottom: 4rem;
+  }
+  @media (--min-desktop-lg) {
+    font-size: 3.8rem;
+  }
+  &.__big {
+    font-size: 4rem;
+    line-height: 1em;
+    margin-bottom: 1.6rem;
+    @media (--min-tablet) {
+      font-size: 6.8rem;
+      line-height: 1em;
+    }
+    @media (--min-desktop-lg) {
+      font-size: 8rem;
+      line-height: 1em;
+    }
+  }
+}
+
+h2,
+.h2 {
+  font-size: 2.4rem;
+  line-height: 1.2em;
+  font-weight: var(--w-bold);
+  margin-bottom: 2.4rem;
+  @media (--min-tablet) {
+    font-size: 2.8rem;
+    margin-bottom: 3.2rem;
+  }
+  @media (--min-desktop-lg) {
+    font-size: 3.6rem;
+    margin-bottom: 3.6rem;
+  }
+}
+
+h3,
+.h3 {
+  font-weight: var(--w-medium);
+  font-size: 2rem;
+  line-height: 1.2em;
+  margin-bottom: 1.6rem;
+  @media (--min-desktop-lg) {
+    font-size: 2.2rem;
+    margin-bottom: 2.4rem;
+  }
+}
+
+h4,
+.h4 {
+  font-weight: var(--w-medium);
+  font-size: 1.6rem;
+  line-height: 1.2em;
+  &.__inline {
+    position: relative;
+    display: inline;
+    box-decoration-break: clone;
+    color: var(--c-white);
+    background: var(--c-main-blue);
+    font-size: 10px;
+    padding: 0 4px;
+    line-height: 14px;
+    border-bottom: 2px solid var(--c-main-blue);
+    border-top: 2px solid var(--c-main-blue);
+    @media (--min-phone) {
+      font-size: initial;
+      padding: 0 16px;
+      line-height: 32px;
+      border-bottom: 8px solid var(--c-main-blue);
+      border-top: 8px solid var(--c-main-blue);
+    }
+  }
+}
+
+h5,
+.h5 {
+  font-weight: var(--w-bold);
+  font-size: 1.6rem;
+  line-height: 1.2em;
+}
+
+p,
+.p {
+  font-size: 1.4rem;
+  line-height: 1.6em;
+  font-weight: var(--w-medium);
+  &.__bold {
+    font-weight: var(--w-bold);
+  }
+}
+
+.small-text {
+  font-size: 1.2rem;
+  line-height: 1.4em;
+  letter-spacing: 0.02em;
+  font-weight: var(--w-medium);
+  &.__bold {
+    font-weight: var(--w-bold);
+  }
+}
+
+.__no_decor {
+  text-decoration: none;
+}
+
+.__medium {
+  font-weight: var(--w-medium);
+}
+
+ul,
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  & li {
+    font-weight: var(--w-medium);
+    font-size: 1.4rem;
+    line-height: 1.6em;
+  }
+}
+
+.__nowrap {
+  white-space: nowrap;
+}
+
+.user-text {
+  & p {
+    margin: 0 0 1.6rem;
+    &:last-child {
+      margin: 0;
+    }
+  }
+  &.__compact {
+    & p {
+      margin: 0 0 .8rem;
+      &:last-child {
+        margin: 0;
+      }
+    }
+  }
+  & ul,
+  & ol {
+    margin: 0 0 6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 510px;
+    & li {
+      display: inline-block;
+      position: relative;
+      padding-left: 26px;
+    }
+    &:last-child {
+      margin: 0;
+    }
+  }
+  & ul {
+    & li {
+      &:before {
+        content: '';
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: currentColor;
+        left: 11px;
+        top: 11px;
+      }
+    }
+  }
+  & ol {
+    counter-reset: number;
+    & li {
+      &:before {
+        counter-increment: number;
+        content: counter(number) '.';
+        color: currentColor;
+        font-size: 1.6rem;
+        font-weight: var(--w-medium);
+        position: absolute;
+        width: 26px;
+        height: 26px;
+        left: 0;
+        top: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+    }
+  }
+}

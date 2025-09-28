@@ -1,0 +1,53 @@
+---
+- name: Docker cron
+  tags: docker_cron
+  block:
+    - name: Create directory
+      file:
+        path: "{{ docker_log }}cron"
+        state: directory
+
+    - name: Copy config
+      copy:
+        src: "{{ item.src }}"
+        dest: "{{ docker_config }}cron/"
+        mode: "{{ item.mode }}"
+      loop:
+        #- { src: "cron/crontab", mode: '0644' }
+        - { src: "cron/Dockerfile", mode: '0766' }
+        - { src: "cron/bash.sh", mode: '0766' }
+
+
+    - name: Copy cronTab
+      template:
+        src: template/crontab.j2
+        dest: "{{ docker_config }}cron/crontab.cfg"
+        mode: '0644'
+
+    - name: Build image
+      docker_image:
+        name: cron-image
+        build:
+          pull: yes
+          path: "{{ docker_config }}cron/"
+        state: present
+        source: build
+
+    - name: Install cron
+      docker_container:
+        name: cron
+        image: cron-image
+        restart_policy: always
+        volumes:
+          - "{{ docker_www }}:/var/www/html"
+          - "{{ docker_config }}ssl:/ssl"
+          - "{{ docker_ssl }}:/ssl_cert"
+          - "{{ docker_log }}cron:/var/log/cron"
+          - "{{ docker_log }}ssl:/var/log/ssl"
+        links:
+          - mysql
+          - php
+          - nginx
+
+    - name: Run bash cron script
+      command: "docker exec -d cron sh /bash.sh"

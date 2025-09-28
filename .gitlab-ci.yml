@@ -1,0 +1,20 @@
+---
+stages:
+  - git_pull
+  - test
+
+git_pull_pg-test:
+  stage: git_pull
+  script:
+    - curl -d "pipelines=pull" -X POST "${DOMAIN}"/git_domen.php
+  tags:
+    - pipelines-git
+
+api_test:
+  stage: test
+  script:
+    - curl -d "key=${API_KEY}&domain=${DOMAIN_TEST}" -X POST https://monitor.pg-test.ru/catalog/api/test_api/
+  tags:
+    - pipelines -test-api
+  only:
+    - master

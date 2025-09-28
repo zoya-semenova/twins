@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./nuxt/*"],
+      "@ui/*": ["./nuxt/components/UI/*"],
+    }
+  },
+  "exclude": ["node_modules", "dist"]
+}

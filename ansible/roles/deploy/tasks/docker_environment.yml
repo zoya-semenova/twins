@@ -1,0 +1,48 @@
+---
+- name: Add Docker Key
+  apt_key:
+    url: https://download.docker.com/linux/ubuntu/gpg
+    state: present
+
+- name: Add Docker Repository
+  apt_repository:
+    repo: deb https://download.docker.com/linux/ubuntu bionic stable
+    state: present
+
+- name: Update apt and install
+  apt:
+    update_cache: yes
+    name: "{{ item }}"
+    state: latest
+  loop:
+    - python3-pip
+    - docker-ce
+    - git
+
+- name: Delete postfix
+  apt:
+    name: postfix
+    state: absent
+
+- name: Install pip docker
+  pip:
+    name: docker
+
+- name: System docker service started
+  systemd:
+    name: docker
+    state: started
+    enabled: true
+
+# directory
+- name: Create docker directory
+  file:
+    path: "{{ item }}"
+    state: directory
+    recurse: yes
+  loop:
+    - "{{ docker_data }}"
+    - "{{ docker_config }}"
+    - "{{ docker_log }}"
+    - "{{ docker_www }}"
+    - "{{ docker_ssl }}"

@@ -1,0 +1,12 @@
+---
+- name: Docker redis
+  tags: docker_redis
+  block:
+    - name: Install redis
+      docker_container:
+        name: redis
+        image: redis:latest
+        restart_policy: always
+        restart: yes
+
+

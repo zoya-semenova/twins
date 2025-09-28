@@ -1,0 +1,26 @@
+---
+- name: Docker ssl certBot
+  tags: docker_ssl_certbot
+  block:
+    - name: Copy certbot script.
+      template:
+        src: "{{ item.src }}"
+        dest: "{{ docker_config }}ssl/{{ item.dest }}"
+        mode: '0766'
+      loop:
+        - { src: "template/ssl_certbot/cert_bot.j2", dest: 'cert_bot.sh' }
+
+    - name: Run certBot script
+      command: "sh {{ docker_config }}ssl/cert_bot.sh"
+
+    - name: Install certBot
+      docker_container:
+        name: certbot
+        image: certbot/certbot
+        restart_policy: unless-stopped
+        volumes:
+          - "{{ docker_www }}:/var/www/html"
+          - "{{ docker_ssl }}:/etc/letsencrypt"
+          - "{{ docker_log }}ssl:/var/log"
+        entrypoint: "/bin/sh -c 'while :; do certbot renew; sleep 12h; done'"
+

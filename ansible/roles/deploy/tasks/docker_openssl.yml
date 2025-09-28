@@ -1,0 +1,24 @@
+---
+- name: Docker openssl
+  tags: docker_openssl
+  block:
+    - name: Create directory
+      file:
+        path: "{{ item }}ssl/"
+        state: directory
+      loop:
+        - "{{ docker_config }}"
+        - "{{ docker_log }}"
+
+    - name: Copy ssl script.
+      template:
+        src: "{{ item.src }}"
+        dest: "{{ docker_config }}ssl/{{ item.dest }}"
+        mode: '0766'
+      loop:
+        - { src: "template/ssl_certbot/openssl.j2", dest: 'openssl.sh' }
+
+    - name: Run openssl
+      command: "sh {{ docker_config }}ssl/openssl.sh"
+
+

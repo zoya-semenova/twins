@@ -1,0 +1,11 @@
+{
+  "target": "esnext",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./*"],
+      "@ui/*": ["./components/UI/*"],
+    }
+  },
+  "exclude": ["node_modules", ".nuxt", "dist"]
+}

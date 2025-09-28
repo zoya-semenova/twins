@@ -1,0 +1,16 @@
+---
+- name: Stop docker container
+  shell:
+    cmd: cd /docker/ && docker stop $(docker ps -a -q)
+
+- name: Delete docker container
+  shell:
+    cmd: cd /docker/ && docker rm $(docker ps -a -q)
+
+- name: Delete volume
+  shell:
+    cmd: cd /docker/ && docker volume prune -f
+
+- name: Delete docker image
+  shell:
+    cmd: cd /docker/ && docker system prune -af

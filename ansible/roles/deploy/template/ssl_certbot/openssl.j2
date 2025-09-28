@@ -1,0 +1,8 @@
+#!/bin/bash
+
+cert_file="{{ docker_ssl }}live/{{ domain_name }}/fullchain.pem"
+key_file="{{ docker_ssl }}live/{{ domain_name }}/privkey.pem"
+
+
+mkdir -p "{{ docker_ssl }}/live/{{ domain_name }}"
+openssl req -x509 -newkey rsa:4096 -sha256 -nodes -keyout "${key_file}" -out "${cert_file}" -subj "/CN={{ domain_name }}" -days 1
